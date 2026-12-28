@@ -7,13 +7,13 @@ jobs:
   checkout:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
   scan:
     needs: checkout
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Trivy Scan
         uses: aquasecurity/trivy-action@v0.36.0
@@ -24,7 +24,7 @@ jobs:
           output: trivy-report.json
           exit-code: '0'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: trivy-report
           path: trivy-report.json
@@ -33,14 +33,15 @@ jobs:
     needs: scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: trivy-report
 
       - name: Display Report
         run: cat trivy-report.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Security-Report
           path: trivy-report.json
+
